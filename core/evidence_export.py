@@ -34,7 +34,6 @@ def _ensure_evidence_sheet(wb):
         return ws
 
     ws = wb["Evidence"]
-    # ha régi header volt (Link nélkül), egészítsük ki
     first_row = [ws.cell(row=1, column=c).value for c in range(1, ws.max_column + 1)]
     if "Link" not in [str(x).strip() for x in first_row if x is not None]:
         ws.cell(row=1, column=ws.max_column + 1).value = "Link"
